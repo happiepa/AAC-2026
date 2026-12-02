@@ -1,0 +1,372 @@
+html {
+  height: 100%;
+  background: 50% 50% no-repeat
+    url('data:image/svg+xml,<svg viewBox="-20 -5 60 40" width="140" xmlns="http://www.w3.org/2000/svg" opacity="0.2"><path d="M1 8l11-7 11 7v8l-11 7-11-7zm0 0l11 8 11-8m0 8L12 8 1 16M12 1v7m0 8v7" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"/><text x="-12" y="32" font-size="5" font-family="monospace" fill="currentColor">Built on CodePen</text></svg>');
+}
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Quicksand', sans-serif;
+}
+
+body, html {
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Latar Belakang Pastel Secret Garden */
+.garden-bg {
+  height: 100vh;
+  width: 100vw;
+  background: linear-gradient(135deg, #e2f1e7 0%, #fce8e6 50%, #ede7f6 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  padding: 20px;
+}
+
+/* Dekorasi Bunga Melayang */
+.flower {
+  position: absolute;
+  font-size: 2.5rem;
+  opacity: 0.5;
+  animation: float 6s ease-in-out infinite;
+  pointer-events: none;
+}
+.f1 { top: 10%; left: 12%; }
+.f2 { top: 18%; right: 15%; animation-delay: 1.5s; }
+.f3 { bottom: 15%; left: 18%; animation-delay: 3s; }
+.f4 { bottom: 12%; right: 12%; animation-delay: 4.5s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(8deg); }
+}
+
+/* Kartu Utama */
+.card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border: 2px solid #ffffff;
+  border-radius: 28px;
+  padding: 40px 32px;
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(138, 178, 152, 0.2);
+  transition: all 0.4s ease;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.event-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #5c7664;
+  background: #e8f4ec;
+  padding: 4px 10px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
+}
+
+.badge {
+  display: inline-block;
+  background: #d8efe0;
+  color: #3d7a56;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+h1 {
+  color: #4a5d52;
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+
+p {
+  color: #72857a;
+  font-size: 0.95rem;
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  border-radius: 16px;
+  border: 2px solid #d5e6dc;
+  background: #fafdfc;
+  font-size: 1.1rem;
+  text-align: center;
+  color: #3d5245;
+  outline: none;
+  margin-bottom: 16px;
+  transition: 0.3s;
+}
+
+input:focus {
+  border-color: #88c4a1;
+  box-shadow: 0 0 0 4px rgba(136, 196, 161, 0.2);
+}
+
+#code-input {
+  font-size: 2rem;
+  letter-spacing: 12px;
+  font-weight: 700;
+}
+
+.error-text {
+  color: #d96b6b;
+  font-size: 0.85rem;
+  margin-top: -8px;
+  margin-bottom: 12px;
+  min-height: 18px;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #88c4a1, #6db089);
+  color: white;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(109, 176, 137, 0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(109, 176, 137, 0.4);
+}
+
+/* Fullscreen Overlay Benar */
+.fullscreen-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  z-index: 100;
+  padding: 20px;
+  animation: popIn 0.3s ease;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.right-bg {
+  background: linear-gradient(135deg, #a9dfbf, #f9e79f);
+  color: #1e8449;
+}
+
+.big-emoji {
+  font-size: 4.5rem;
+  margin-bottom: 10px;
+}
+
+.big-title {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  color: inherit;
+  margin-bottom: 12px;
+  letter-spacing: 2px;
+}
+
+.overlay-content p {
+  color: inherit;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.time-badge {
+  background: rgba(255, 255, 255, 0.7);
+  display: inline-block;
+  padding: 10px 24px;
+  border-radius: 30px;
+  margin-bottom: 24px;
+}
+
+.btn-light {
+  padding: 14px 32px;
+  border: none;
+  border-radius: 25px;
+  background: white;
+  color: #333;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+/* Admin & Leaderboard */
+.admin-trigger {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #d5e6dc;
+  padding: 10px 16px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #4a5d52;
+  cursor: pointer;
+  z-index: 50;
+}
+
+.modal {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 200;
+  padding: 20px;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 24px;
+  padding: 24px;
+  width: 100%;
+  max-width: 480px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.modal-header h2 {
+  font-size: 1.2rem;
+  color: #3d5245;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: #888;
+}
+
+.table-wrapper {
+  overflow-y: auto;
+  margin-bottom: 16px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th, td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  font-size: 0.95rem;
+}
+
+th {
+  background: #f4faf6;
+  color: #3d7a56;
+}
+
+.btn-danger {
+  padding: 10px;
+  border: none;
+  border-radius: 12px;
+  background: #fadbd8;
+  color: #922b21;
+  font-weight: 700;
+  cursor: pointer;
+}<div class="garden-bg">
+  <div class="flower f1">🌸</div>
+  <div class="flower f2">🌿</div>
+  <div class="flower f3">🌷</div>
+  <div class="flower f4">🍃</div>
+
+  <!-- SCREEN 1: Input Nama Tim -->
+  <div id="screen-team" class="card active">
+    <div class="event-badge">FINAL ROUND AAC CLASSMEETING ABUDZAR 2026</div>
+    <div class="badge">Secret Garden Challenge</div>
+    <h1>Selamat Datang!</h1>
+    <p>Masukkan nama tim kalian untuk memulai tantangan menebak kode rahasia.</p>
+    <input type="text" id="team-name-input" placeholder="Contoh: Tim Mawar" autocomplete="off">
+    <p id="error-msg" class="error-text"></p>
+    <button id="start-btn" class="btn-primary">Mulai Tantangan ✨</button>
+  </div>
+
+  <!-- SCREEN 2: Input Kode 4 Digit -->
+  <div id="screen-code" class="card hidden">
+    <div class="badge" id="display-team-name">Halo, Tim!</div>
+    <h1>Tebak Kode Rahasia</h1>
+    <p>Masukkan 4 digit angka tercepat yang kalian temukan!</p>
+    <input type="text" id="code-input" maxlength="4" placeholder="• • • •" inputmode="numeric" autocomplete="off">
+    <button id="submit-code-btn" class="btn-primary">Submit Kode 🔑</button>
+  </div>
+
+  <!-- OVERLAY: JAWABAN BENAR -->
+  <div id="overlay-right" class="fullscreen-overlay right-bg hidden">
+    <div class="overlay-content">
+      <div class="big-emoji">🌺✨</div>
+      <h1 class="big-title">SELAMAT KAMU BENAR!</h1>
+      <p id="time-result" class="time-badge">Waktu: 0.00 detik</p>
+      <button id="home-btn" class="btn-light">Kembali ke Awal</button>
+    </div>
+  </div>
+
+  <!-- Tombol Admin untuk Cek Pemenang -->
+  <button id="admin-btn" class="admin-trigger">🏆 Leaderboard Pemenang</button>
+
+  <!-- MODAL LEADERBOARD -->
+  <div id="leaderboard-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>🏆 Urutan Pemenang Tercepat</h2>
+        <button id="close-modal-btn" class="close-btn">&times;</button>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Nama Tim</th>
+              <th>Waktu (Detik)</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-body">
+            <!-- Data pemenang otomatis masuk di sini -->
+          </tbody>
+        </table>
+      </div>
+      <button id="clear-data-btn" class="btn-danger">Reset Data Pemenang</button>
+    </div>
+  </div>
+</div>
