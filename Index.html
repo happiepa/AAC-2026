@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="./style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pen</title>
+  </head>
+  <body>
+<div class="garden-bg">
+  <div class="flower f1">🌸</div>
+  <div class="flower f2">🌿</div>
+  <div class="flower f3">🌷</div>
+  <div class="flower f4">🍃</div>
+
+  <!-- SCREEN 1: Input Nama Tim -->
+  <div id="screen-team" class="card active">
+    <div class="event-badge">FINAL ROUND AAC <br> CLASSMEETING ABUDZAR 2026</div>
+    <div class="badge">Secret Garden Challenge</div>
+    <h1>Halo, Champions !</h1>
+    <p>Masukkan nama tim kalian untuk memulai tantangan menebak kode rahasia.</p>
+    <input type="text" id="team-name-input" placeholder="Contoh: Tim Mawar" autocomplete="off">
+    <p id="error-msg" class="error-text"></p>
+    <button id="start-btn" class="btn-primary">Masukkan Kode ✨</button>
+  </div>
+
+  <!-- SCREEN 2: Input Kode 4 Digit -->
+  <div id="screen-code" class="card hidden">
+    <div class="badge" id="display-team-name">Halo, Tim!</div>
+    <h1>Tebak Kode Rahasia</h1>
+    <p>Masukkan 4 digit angka yang telah kalian temukan!</p>
+    <input type="text" id="code-input" maxlength="4" placeholder="• • • •" inputmode="numeric" autocomplete="off">
+    <button id="submit-code-btn" class="btn-primary">Submit Kode 🔑</button>
+  </div>
+
+  <!-- OVERLAY: JAWABAN BENAR -->
+  <div id="overlay-right" class="fullscreen-overlay right-bg hidden">
+    <div class="overlay-content">
+      <div class="big-emoji">🌺✨</div>
+      <h1 class="big-title">YEYY KAMU BENAR!</h1>
+      <p id="time-result" class="time-badge">Waktu: 0.00 detik</p>
+      <button id="home-btn" class="btn-light">Kembali ke Awal</button>
+    </div>
+  </div>
+
+  <!-- Tombol Admin untuk Cek Pemenang -->
+  <button id="admin-btn" class="admin-trigger">🏆 Leaderboard Pemenang</button>
+
+  <!-- MODAL LEADERBOARD -->
+  <div id="leaderboard-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>🏆 Urutan Pemenang Tercepat</h2>
+        <button id="close-modal-btn" class="close-btn">&times;</button>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Nama Tim</th>
+              <th>Waktu (Detik)</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-body">
+            <!-- Data pemenang otomatis masuk di sini -->
+          </tbody>
+        </table>
+      </div>
+      <button id="clear-data-btn" class="btn-danger">Reset Data Pemenang</button>
+    </div>
+  </div>
+</div>
+    <script src="./script.js"></script>
+  </body>
+</html>
